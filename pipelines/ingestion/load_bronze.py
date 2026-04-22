@@ -47,7 +47,7 @@ def load_csv_to_bronze(engine, csv_path: Path, table_name: str) -> int:
     df = pd.read_csv(csv_path)
     
     # Add integration metadata
-    df["__ingested_at"] = datetime.now(timezone.utc)
+    df["_ingested_at"] = datetime.now(timezone.utc)
     
     # Write to bronze schema (replace = DROP + CREATE)
     df.to_sql(
